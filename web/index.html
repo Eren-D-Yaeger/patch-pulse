@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>PatchPulse — Go + FastAPI Vibe-Coding Security Gate</title>
+  <link rel="stylesheet" href="./styles/newsprint.css" />
+</head>
+<body>
+  <header class="head">
+    <h1>PatchPulse</h1>
+    <div class="sub">GO 1.22 STATIC DIFF GATE + FASTAPI + TYPESCRIPT · TECHARENAX VIBE CODING S01</div>
+  </header>
+  <main class="wrap">
+    <div class="bar">
+      <button class="btn active" data-p="vibe_sql_patch">PR #142 · AI SQLi + Bare Except</button>
+      <button class="btn" data-p="vibe_eval_calc">PR #148 · Dynamic Eval RCE</button>
+      <button id="applyFixBtn" class="btn fix">Apply Minimal Safe Fix → Re-Verify</button>
+    </div>
+    <div class="grid">
+      <section class="box">
+        <div style="font-size:11.5px;font-weight:700;text-transform:uppercase;color:#57534e;margin-bottom:8px">Unified Git Diff Input</div>
+        <textarea id="diffInput"></textarea>
+      </section>
+      <section class="box">
+        <div id="stampBox" class="stamp-box"></div>
+        <div id="findingsList"></div>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="./dist/app.js"></script>
+</body>
+</html>
