@@ -63,6 +63,12 @@ var rules = []rule{
 		reason: "Outbound HTTP call without timeout can hang worker threads indefinitely.",
 		fix:    "Pass explicit timeout=10 parameter to requests call.",
 	},
+	{
+		id: "SHELL_INJECTION_TRUE", severity: "CRITICAL", weight: 45,
+		re:     regexp.MustCompile(`subprocess\.(run|Popen|call|check_output)\([^)]*shell\s*=\s*True`),
+		reason: "Subprocess invocation with shell=True enables OS command injection.",
+		fix:    "Pass an explicit argv list with shell=False.",
+	},
 }
 
 func ScanUnifiedDiff(diff string) ScanReport {
@@ -78,6 +84,10 @@ func ScanUnifiedDiff(diff string) ScanReport {
 			lineNo++
 			report.AddedLines++
 			code := strings.TrimPrefix(raw, "+")
+			trimmed := strings.TrimSpace(code)
+			if strings.HasPrefix(trimmed, "#") || strings.HasPrefix(trimmed, "//") {
+				continue
+			}
 			for _, r := range rules {
 				if r.id == "MISSING_HTTP_TIMEOUT" && strings.Contains(code, "timeout=") {
 					continue

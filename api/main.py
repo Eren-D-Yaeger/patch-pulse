@@ -36,6 +36,9 @@ RULES = [
     ("MISSING_HTTP_TIMEOUT", "MEDIUM", 15, re.compile(r"requests\.(get|post|put|delete)\([^)]*\)\s*$"),
      "Outbound HTTP request without timeout can hang worker threads indefinitely.",
      "Pass explicit timeout=10 parameter to requests call."),
+    ("SHELL_INJECTION_TRUE", "CRITICAL", 45, re.compile(r"subprocess\.(run|Popen|call|check_output)\([^)]*shell\s*=\s*True"),
+     "Subprocess invocation with shell=True enables OS command injection.",
+     "Pass an explicit argv list with shell=False."),
 ]
 
 PRESETS = {
@@ -66,6 +69,9 @@ def scan_diff(diff: str) -> Dict[str, Any]:
         if raw.startswith("+"):
             added += 1
             code = raw[1:]
+            stripped = code.strip()
+            if stripped.startswith("#") or stripped.startswith("//"):
+                continue
             for rid, sev, w, rx, reason, fix in RULES:
                 if rid == "MISSING_HTTP_TIMEOUT" and "timeout=" in code:
                     continue
